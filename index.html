@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Le Classifications Programm</title>
+    <link rel="stylesheet" href="Style Classification.css">
+</head>
+
+<body>
+
+<h3>Le Classifications Programm</h3>
+
+<div class="inlineRow">
+
+    <div class="positionWrap">
+        <button onclick="toggleTypeMenu()" class="dropbtn">Type</button>
+        <div id="dropdownT" class="dropdown-content">
+            <a onclick="setPrefix('S')">S</a>
+            <a onclick="setPrefix('J')">J</a>
+            <a onclick="setPrefix('B')">B</a>
+            <a onclick="setPrefix('C')">C</a>
+            <a onclick="setPrefix('UC')">UC</a>
+            <a onclick="setPrefix('SB')">SB</a>
+            <a onclick="setPrefix('W')">W</a>
+        </div>
+    </div>
+
+    <p id="outputType" class="out"></p>
+
+    <div class="positionWrap">
+        <button onclick="toggleRoleMenu()" class="dropbtn">Role</button>
+        <div id="dropdownR" class="dropdown-content">
+            <a onclick="setRole('F')">F</a>
+            <a onclick="setRole('T')">T</a>
+            <a onclick="setRole('P')">P</a>
+            <a onclick="setRole('D')">D</a>
+            <a onclick="setRole('C')">C</a>
+            <a onclick="setRole('R')">R</a>
+            <a onclick="setRole('H')">H</a>
+        </div>
+    </div>
+
+    <p id="outputRole" class="out"></p>
+
+    <input type="number" id="blockInput" placeholder="Blocks" oninput="updateBlock()">
+    <input type="number" id="pcInput" placeholder="PC" oninput="updatePC()">
+    <input type="number" id="ssInput" placeholder="SS" oninput="updateSS()">
+    <input type="text" id="nickInput" placeholder="Nickname" oninput="updateNick()">
+
+    <input type="text" id="finalOutput" placeholder="Final" readonly>
+    
+    <button onclick="resetAll()" class="dropbtn">Reset</button>
+
+
+</div>
+
+<script>
+
+let Type_Prefix = "";
+let Role_Prefix = "";
+let Blockcount = "";
+let Powercore_Count = "";
+let SpecialSystems_Count = "";
+let Nickname = "";
+function toggleTypeMenu() {
+    let m = document.getElementById("dropdownT");
+    m.style.display = (m.style.display === "block") ? "none" : "block";
+}
+
+function toggleRoleMenu() {
+    let m = document.getElementById("dropdownR");
+    m.style.display = (m.style.display === "block") ? "none" : "block";
+}
+
+function setPrefix(v) {
+    Type_Prefix = v;
+    document.getElementById("outputType").innerHTML = v;
+    document.getElementById("dropdownT").style.display = "none";
+    updateFinal();
+}
+
+function setRole(v) {
+    Role_Prefix = v;
+    document.getElementById("outputRole").innerHTML = v;
+    document.getElementById("dropdownR").style.display = "none";
+    updateFinal();
+}
+
+function updateBlock() {
+    Blockcount = document.getElementById("blockInput").value;
+    updateFinal();
+}
+
+function updatePC() {
+    Powercore_Count = document.getElementById("pcInput").value;
+    updateFinal();
+}
+
+function updateSS() {
+    SpecialSystems_Count = document.getElementById("ssInput").value;
+    updateFinal();
+}
+
+function updateFinal() {
+    let nick = document.getElementById("nickInput").value;
+
+    document.getElementById("finalOutput").value =
+        Role_Prefix +
+        Type_Prefix +
+        "-" + Blockcount +
+        "-" + Powercore_Count +
+        "-" + SpecialSystems_Count +
+        ' "' + nick + '"';
+
+}
+function resetAll() {
+    Type_Prefix = "";
+    Role_Prefix = "";
+    Blockcount = "";
+    Powercore_Count = "";
+    SpecialSystems_Count = "";
+    Nickname = "";
+
+    document.getElementById("outputType").innerHTML = "";
+    document.getElementById("outputRole").innerHTML = "";
+    document.getElementById("blockInput").value = "";
+    document.getElementById("pcInput").value = "";
+    document.getElementById("ssInput").value = "";
+    document.getElementById("nickInput").value = "";
+    document.getElementById("finalOutput").value = "";
+}
+
+
+
+</script>
+
+</body>
+</html>
